@@ -17,6 +17,15 @@ Catálogo, streaming, descargas y bloqueo de anuncios, todo dentro de la app. Si
 
 ---
 
+## 📸 Capturas
+
+<div align="center">
+<img src="docs/screens/inicio.jpg" width="190" alt="Inicio">
+<img src="docs/screens/playlists.jpg" width="190" alt="Playlists">
+<img src="docs/screens/podcast.jpg" width="190" alt="Podcast">
+<img src="docs/screens/offline.jpg" width="190" alt="Sin conexión">
+</div>
+
 ## ✨ Funciones
 
 | | |
