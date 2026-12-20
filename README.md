@@ -2,86 +2,87 @@
 
 # ♫ NMusic
 
-**Un reproductor de música para iPhone con diseño _Liquid Glass_ morado.**
-Catálogo, streaming, descargas y bloqueo de anuncios, todo dentro de la app. Sin servidor.
+**A music player for iPhone with a purple _Liquid Glass_ design.**
+Catalog, streaming, downloads and ad blocking, all inside the app. No server.
 
 ![iOS](https://img.shields.io/badge/iOS-17%2B-7c3aed?style=for-the-badge&logo=apple&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-7-4f46e5?style=for-the-badge&logo=capacitor&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-ff5d01?style=for-the-badge&logo=astro&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-nativo-f05138?style=for-the-badge&logo=swift&logoColor=white)
-![CarPlay](https://img.shields.io/badge/CarPlay-incluido-22c55e?style=for-the-badge&logo=apple&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-native-f05138?style=for-the-badge&logo=swift&logoColor=white)
+![CarPlay](https://img.shields.io/badge/CarPlay-included-22c55e?style=for-the-badge&logo=apple&logoColor=white)
 
-[**Descargar .ipa**](../../releases/latest) · [Instalar con Sideloadly](#-instalación-con-sideloadly) · [Funciones](#-funciones) · [Tecnología](#-tecnología)
+[**Download .ipa**](../../releases/latest) · [Install with Sideloadly](#-install-with-sideloadly) · [Features](#-features) · [Tech stack](#-tech-stack)
 
 </div>
 
 ---
 
-## 📸 Capturas
+## 📸 Screenshots
 
 <div align="center">
-<img src="docs/screens/inicio.jpg" width="190" alt="Inicio">
+<img src="docs/screens/inicio.jpg" width="190" alt="Home">
 <img src="docs/screens/playlists.jpg" width="190" alt="Playlists">
-<img src="docs/screens/podcast.jpg" width="190" alt="Podcast">
-<img src="docs/screens/offline.jpg" width="190" alt="Sin conexión">
+<img src="docs/screens/podcast.jpg" width="190" alt="Podcasts">
+<img src="docs/screens/offline.jpg" width="190" alt="Offline">
 </div>
 
-## ✨ Funciones
+## ✨ Features
 
 | | |
 |---|---|
-| 🔎 **Búsqueda** | Canciones, álbumes, artistas, playlists y videos desde YouTube Music |
-| 🏠 **Inicio** | Recomendaciones y radio infinita a partir de la canción que suena |
-| 🎙️ **Podcasts** | Pestaña propia y sección «Seguir viendo» |
-| ⬇️ **Sin conexión** | Descarga canciones al teléfono y escúchalas sin datos |
-| 📚 **Playlists** | Crea, edita y sincroniza playlists con tu cuenta; portada, privacidad y orden |
-| 🎧 **Shazam** | Reconoce la canción que está sonando con un toque |
-| 🚗 **CarPlay** | Buscar, reproducir, radio y cola desde la pantalla del coche |
-| 🔒 **Segundo plano** | El audio sigue al cerrar la app, con controles de bloqueo y Bluetooth |
-| 🚫 **Sin anuncios** | Filtro integrado en el motor de catálogo |
+| 🔎 **Search** | Songs, albums, artists, playlists and videos from YouTube Music |
+| 🏠 **Home** | Recommendations and endless radio based on the song that is playing |
+| 🎙️ **Podcasts** | Dedicated tab and a "Continue watching" section |
+| ⬇️ **Offline** | Download songs to the phone and listen without data |
+| 📚 **Playlists** | Create, edit and sync playlists with your account: cover art, privacy and ordering |
+| 🎧 **Shazam** | Identify the song that is playing around you with one tap |
+| 🚗 **CarPlay** | Search, play, radio and queue from the car display |
+| 🔒 **Background audio** | Playback continues when the app is closed, with lock screen and Bluetooth controls |
+| 🚫 **Ad-free** | Built-in filter inside the catalog engine |
 
-## 🧱 Tecnología
+## 🧱 Tech stack
 
-| Capa | Herramientas |
+| Layer | Tools |
 |---|---|
-| Interfaz | [Astro](https://astro.build) · JavaScript · CSS (liquid glass, safe-area para el notch) |
-| Contenedor | [Capacitor 7](https://capacitorjs.com) con `CapacitorHttp` nativo (sin CORS) |
-| Audio nativo | Swift · `AVAudioEngine` · `AVPlayer` · `MPRemoteCommandCenter` |
-| Catálogo | API interna de YouTube Music (InnerTube) con cliente `VISIONOS` |
-| Reconocimiento | [`shazamio-core`](https://www.npmjs.com/package/shazamio-core) (WebAssembly) |
-| Coche | `CarPlaySceneDelegate` con plantillas nativas |
-| Pruebas | Node + jsdom: motor, reproducción, offline, UI, playlists, podcasts |
+| UI | [Astro](https://astro.build) · JavaScript · CSS (liquid glass, notch-safe layout) |
+| Container | [Capacitor 7](https://capacitorjs.com) with native `CapacitorHttp` (no CORS) |
+| Native audio | Swift · `AVAudioEngine` · `AVPlayer` · `MPRemoteCommandCenter` |
+| Catalog | YouTube Music internal API (InnerTube) using the `VISIONOS` client |
+| Recognition | [`shazamio-core`](https://www.npmjs.com/package/shazamio-core) (WebAssembly) |
+| Car | `CarPlaySceneDelegate` with native templates |
+| Tests | Node + jsdom: engine, playback, offline, UI, playlists, podcasts |
 
-## 📲 Instalación con Sideloadly
+## 📲 Install with Sideloadly
 
-1. Descarga `NMusic-sideloadly.ipa` desde [**Releases**](../../releases/latest).
-2. Instala [Sideloadly](https://sideloadly.io) en tu Mac o PC y conecta el iPhone por cable.
-3. Arrastra el `.ipa` a Sideloadly, escribe tu Apple ID y pulsa **Start**.
-4. En el iPhone: **Ajustes › General › VPN y gestión de dispositivos** › tu Apple ID › **Confiar**.
+1. Download `NMusic-sideloadly.ipa` from [**Releases**](../../releases/latest).
+2. Install [Sideloadly](https://sideloadly.io) on your Mac or PC and connect your iPhone with a cable.
+3. Drag the `.ipa` into Sideloadly, enter your Apple ID and press **Start**.
+4. On the iPhone: **Settings › General › VPN & Device Management** › your Apple ID › **Trust**.
 
 > [!NOTE]
-> Con un Apple ID gratuito la app **caduca a los 7 días** y hay que volver a instalarla.
-> Requiere **iOS 17 o superior**. El `.ipa` va sin firmar: Sideloadly lo firma con tu cuenta.
-> Una cuenta gratuita no puede firmar el permiso de CarPlay, así que ese módulo queda desactivado.
+> With a free Apple ID the app **expires after 7 days** and has to be reinstalled.
+> Requires **iOS 17 or later**. The `.ipa` is unsigned: Sideloadly signs it with your account.
+> A free account cannot sign the CarPlay entitlement, so CarPlay is unavailable in that case.
 
-## 🗂️ Cómo está hecha
+## 🗂️ How it is built
 
 ```
-src/scripts/ytmusic.js   motor InnerTube + streaming
-src/scripts/adblock.js   bloqueador de anuncios
-src/scripts/app.js       interfaz, cola y reproductor
-src/styles/global.css    diseño liquid glass
-ios/App/App/             proyecto nativo (Swift): PlayerCore, CarPlay, descargas, Shazam
-scripts/                 compilación del .ipa y suite de pruebas
-docs/                    notas técnicas (CarPlay)
+src/scripts/ytmusic.js   InnerTube engine + streaming
+src/scripts/adblock.js   ad blocker
+src/scripts/app.js       UI, queue and player
+src/styles/global.css    liquid glass design
+ios/App/App/             native project (Swift): PlayerCore, CarPlay, downloads, Shazam
+scripts/                 .ipa build and test suite
+docs/                    technical notes (CarPlay)
 ```
 
-## ⚠️ Aviso
+## ⚠️ Disclaimer
 
-Proyecto personal con fines educativos. No está afiliado a Google, YouTube ni Apple. Respeta los derechos de autor y las condiciones de servicio de las plataformas que uses.
+Personal project for educational purposes. Not affiliated with Google, YouTube or Apple. Respect the copyright and terms of service of the platforms you use.
 
 <div align="center">
 
-Hecho con 💜 por [NeoMODS](https://github.com/NeoMODS)
+Made with 💜 by [NeoMODS](https://github.com/NeoMODS)
 
 </div>
+
