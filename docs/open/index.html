@@ -13,6 +13,7 @@
   .logo{width:64px;height:64px;border-radius:16px;background:var(--acc);color:#06210f;display:grid;place-items:center;font-size:34px;margin:0 auto 18px}
   h1{font-size:22px;margin:0 0 6px;word-break:break-word}
   p{margin:0 0 18px;color:var(--dim)}
+  [hidden]{display:none!important}
   a.btn{display:block;padding:15px 18px;border-radius:999px;font-weight:700;text-decoration:none;margin-top:10px}
   .primary{background:var(--acc);color:#06210f}
   .ghost{border:1px solid #ffffff26;color:var(--ink)}
@@ -34,48 +35,73 @@
   var en = !/^es/i.test(navigator.language || 'es');
   var T = en ? {
     open: 'Open in NMusic', jam: 'Join the Jam', pl: 'Shared playlist', collab: 'Collaborative playlist', song: 'Shared song', blend: 'Compare music taste',
-    songs: ' songs', hint: 'If NMusic does not open, install it first and tap this link again.', bad: 'This link is not valid.', yt: 'Open in YouTube Music', ytl: 'Play on YouTube', sp: 'Search on Spotify'
+    songs: ' songs', hint: 'If NMusic does not open, install it first and tap this link again.', bad: 'This link is not valid.', yt: 'Open in YouTube Music', ytl: 'Play on YouTube', sp: 'Search on Spotify', expired: 'This link has expired (links last 12 hours). Ask for a new one.'
   } : {
     open: 'Abrir en NMusic', jam: 'Unirte a la Jam', pl: 'Playlist compartida', collab: 'Playlist colaborativa', song: 'Canción compartida', blend: 'Comparar gustos musicales',
-    songs: ' canciones', hint: 'Si NMusic no se abre, instálala primero y vuelve a pulsar el enlace.', bad: 'Este enlace no es válido.', yt: 'Abrir en YouTube Music', ytl: 'Reproducir en YouTube', sp: 'Buscar en Spotify'
+    songs: ' canciones', hint: 'Si NMusic no se abre, instálala primero y vuelve a pulsar el enlace.', bad: 'Este enlace no es válido.', yt: 'Abrir en YouTube Music', ytl: 'Reproducir en YouTube', sp: 'Buscar en Spotify', expired: 'Este enlace ha caducado (duran 12 horas). Pide uno nuevo.'
   };
-  var m = location.hash.slice(1).match(/^(jam|blend|pl|song|collab)\/([A-Za-z0-9_-]+)$/);
+  var m = (location.search.slice(1) || location.hash.slice(1)).match(/^(jam|blend|pl|song|collab)\/([A-Za-z0-9_-]+)$/);
   var $ = function (id) { return document.getElementById(id); };
   $('hint').textContent = T.hint;
   if (!m) { $('sub').textContent = T.bad; $('open').hidden = true; return; }
-  var kind = m[1], d = m[2], data = null;
+  var kind = m[1], d = m[2];
+  $('open').textContent = T.open;
+  $('open').href = 'nmusic://' + kind + '?d=' + d;
+  $('title').textContent = T[kind];
+
+  function render(data) {
+    var title = T[kind], sub = '', first = null, ids = [];
+    if (data) {
+      if (kind === 'jam' || kind === 'pl') {
+        title = data.n || title;
+        if (typeof data.v === 'string') { for (var k = 0; k + 11 <= data.v.length; k += 11) ids.push(data.v.substr(k, 11)); first = [ids[0], data.n || '', '']; }
+        else { (data.t || []).forEach(function (x) { if (x && x[0]) ids.push(x[0]); }); first = (data.t || [])[0] || null; }
+        sub = T[kind] + ' · ' + ids.length + T.songs;
+      } else if (kind === 'song') { title = data[1] || title; sub = data[2] || ''; first = data; ids = [data[0]]; }
+      else if (kind === 'collab') {
+        title = data.n || title; sub = T.collab;
+        try { var u = new URL(data.u); if (u.protocol === 'https:' && /(^|\.)youtube\.com$/.test(u.hostname)) { $('yt').hidden = false; $('yt').textContent = T.yt; $('yt').href = data.u; } } catch (e) {}
+      }
+      else if (kind === 'blend') { title = data.n ? data.n : title; sub = T.blend; }
+    }
+    if (ids.length) {
+      var many = ids.length > 1;
+      $('yt').hidden = false;
+      $('yt').textContent = many ? T.ytl : T.yt;
+      $('yt').href = many ? 'https://www.youtube.com/watch_videos?video_ids=' + ids.slice(0, 50).join(',')
+                          : 'https://music.youtube.com/watch?v=' + encodeURIComponent(ids[0]);
+      $('sp').hidden = false;
+      $('sp').textContent = T.sp;
+      $('sp').href = 'https://open.spotify.com/search/' + encodeURIComponent(((first[1] || '') + ' ' + (first[2] || '')).trim());
+    }
+    $('title').textContent = title;
+    $('sub').textContent = sub;
+  }
+
+  // Enlace corto: la lista está en un canal de ntfy.sh durante 12 horas.
+  if (/^[a-z0-9]{12}$/.test(d) && (kind === 'pl' || kind === 'blend')) {
+    $('sub').textContent = '…';
+    fetch('https://ntfy.sh/nmusic-s-' + kind + '-' + d + '/json?poll=1&since=all')
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var parts = [], total = 0;
+        txt.split('\n').forEach(function (line) {
+          if (!line) return;
+          try { var ev = JSON.parse(line); if (ev.event !== 'message') return; var p = JSON.parse(ev.message); parts[p.i] = p.d; total = p.n; } catch (e) {}
+        });
+        for (var q = 0; q < total; q++) if (typeof parts[q] !== 'string') throw new Error('incomplete');
+        if (!total) throw new Error('empty');
+        render(JSON.parse(parts.join('')));
+      })
+      .catch(function () { $('sub').textContent = T.expired; });
+    return;
+  }
+  var data = null;
   try {
     var s = d.replace(/-/g, '+').replace(/_/g, '/');
     data = JSON.parse(decodeURIComponent(escape(atob(s + '='.repeat((4 - s.length % 4) % 4)))));
   } catch (e) {}
-  var title = T[kind], sub = '', first = null, ids = [];
-  if (data) {
-    if (kind === 'jam' || kind === 'pl') {
-      title = data.n || title; sub = T[kind] + ' · ' + (data.t || []).length + T.songs;
-      (data.t || []).forEach(function (x) { if (x && x[0]) ids.push(x[0]); });
-      first = (data.t || [])[0] || null;
-    } else if (kind === 'song') { title = data[1] || title; sub = data[2] || ''; first = data; ids = [data[0]]; }
-    else if (kind === 'collab') {
-      title = data.n || title; sub = T.collab;
-      try { var u = new URL(data.u); if (u.protocol === 'https:' && /(^|\.)youtube\.com$/.test(u.hostname)) { $('yt').hidden = false; $('yt').textContent = T.yt; $('yt').href = data.u; } } catch (e) {}
-    }
-    else if (kind === 'blend') { title = data.n ? data.n : title; sub = T.blend; }
-  }
-  if (ids.length) {
-    var many = ids.length > 1;
-    $('yt').hidden = false;
-    $('yt').textContent = many ? T.ytl : T.yt;
-    $('yt').href = many ? 'https://www.youtube.com/watch_videos?video_ids=' + ids.slice(0, 50).join(',')
-                        : 'https://music.youtube.com/watch?v=' + encodeURIComponent(ids[0]);
-    $('sp').hidden = false;
-    $('sp').textContent = T.sp;
-    $('sp').href = 'https://open.spotify.com/search/' + encodeURIComponent(((first[1] || '') + ' ' + (first[2] || '')).trim());
-  }
-  $('title').textContent = title;
-  $('sub').textContent = sub;
-  $('open').textContent = T.open;
-  var deep = 'nmusic://' + kind + '?d=' + d;
-  $('open').href = deep;
+  render(data);
 })();
 </script>
 </body>

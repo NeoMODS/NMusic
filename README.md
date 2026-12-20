@@ -5,7 +5,7 @@
 **A music player for iPhone that puts the artwork first.**
 Catalog, streaming, downloads, an on-device AI assistant and Siri, all inside the app. No server.
 
-![Version](https://img.shields.io/badge/version-1.1-7c3aed?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.2-7c3aed?style=for-the-badge)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-7c3aed?style=for-the-badge&logo=apple&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-7-4f46e5?style=for-the-badge&logo=capacitor&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-ff5d01?style=for-the-badge&logo=astro&logoColor=white)
@@ -36,6 +36,13 @@ Catalog, streaming, downloads, an on-device AI assistant and Siri, all inside th
 | 🤖 **AI assistant** | Ask in your own words ("something for a rainy day, sad but I want to dance"). It runs on the iPhone's built-in model (Apple Intelligence): no key, no download, and it only uses resources while it answers. It also controls playback ("skip", "pause", "I love this") |
 | 🗣️ **Siri** | "Hey Siri, play music with NMusic" opens the app and hands your request to the assistant |
 | 🌍 **10 languages** | English, Spanish, French, German, Portuguese, Italian, Japanese, Korean, Chinese and Russian. Follows the iPhone language and can be changed in Settings |
+| 🤝 **Live Jam** | Build a playlist with friends: songs you add, skip, pause or fast-forward are synced to everyone in the Jam in real time (through a public ntfy.sh channel, no account) |
+| 🔗 **Share by link** | Songs, playlists of any size, Jams and taste comparisons open straight in the app from a short link (playlist and taste links last 12 hours). Whoever opens a playlist can save it to their own playlists or to YouTube Music; a web page also offers YouTube Music and Spotify |
+| 👥 **Collaborative playlists** | Invite a friend to a YouTube Music playlist so they can add and remove songs |
+| 🟢 **Spotify sync** | Playlists and likes in both directions with YouTube Music, plus a higher audio quality option |
+| 🔔 **New-release radar** | A notification when the artists you listen to most release something, even with the app closed (iOS picks the exact time) |
+| 📈 **Stats and discovery** | Listening stats, Daylist, taste comparison with a friend, music quizzes, smart playlists and duplicate finder |
+| 🧩 **Widgets** | Home screen widgets, per-song equalizer, car mode, 9 UI styles and alternate app icons |
 | 🎙️ **Podcasts** | Dedicated tab and a "Continue watching" section |
 | ⬇️ **Offline** | Download songs to the phone and listen without data |
 | 📚 **Playlists** | Create, edit and sync playlists with your account: cover art, privacy and ordering |
@@ -83,6 +90,15 @@ ios/App/App/             native project (Swift): PlayerCore, CarPlay, downloads,
 scripts/                 .ipa build and test suite
 docs/                    technical notes (CarPlay)
 ```
+
+## 🆕 What's new in 1.2
+
+- **Live Jam:** playback is synced between everyone in the Jam (song, position, pause and added songs). Jam links are now short.
+- **New-release radar** sends a notification with the app closed.
+- **Short share links** open the app directly and offer YouTube Music or Spotify. Playlists have no size limit and the link is short, so WhatsApp no longer cuts it (the list is kept on ntfy.sh for 12 hours). The receiver can save it to their playlists or to YouTube Music.
+- **Collaborative playlists** through YouTube Music invites.
+- **Fix:** songs you remove from Likes no longer come back from the Spotify sync.
+- AI assistant provider and model selector, widgets, statistics, Daylist, quizzes, taste comparison and more.
 
 ## 🆕 What's new in 1.1
 
