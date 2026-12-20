@@ -2,9 +2,10 @@
 
 # ♫ NMusic
 
-**A music player for iPhone with a purple _Liquid Glass_ design.**
-Catalog, streaming, downloads and ad blocking, all inside the app. No server.
+**A music player for iPhone that puts the artwork first.**
+Catalog, streaming, downloads, an on-device AI assistant and Siri, all inside the app. No server.
 
+![Version](https://img.shields.io/badge/version-1.1-7c3aed?style=for-the-badge)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-7c3aed?style=for-the-badge&logo=apple&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-7-4f46e5?style=for-the-badge&logo=capacitor&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-ff5d01?style=for-the-badge&logo=astro&logoColor=white)
@@ -20,10 +21,10 @@ Catalog, streaming, downloads and ad blocking, all inside the app. No server.
 ## 📸 Screenshots
 
 <div align="center">
-<img src="docs/screens/inicio.jpg" width="190" alt="Home">
-<img src="docs/screens/playlists.jpg" width="190" alt="Playlists">
-<img src="docs/screens/podcast.jpg" width="190" alt="Podcasts">
-<img src="docs/screens/offline.jpg" width="190" alt="Offline">
+<img src="docs/screens/home.jpg" width="190" alt="Home, with music even before signing in">
+<img src="docs/screens/assistant.jpg" width="190" alt="AI assistant">
+<img src="docs/screens/podcasts.jpg" width="190" alt="Podcasts">
+<img src="docs/screens/settings.jpg" width="190" alt="Settings">
 </div>
 
 ## ✨ Features
@@ -31,23 +32,29 @@ Catalog, streaming, downloads and ad blocking, all inside the app. No server.
 | | |
 |---|---|
 | 🔎 **Search** | Songs, albums, artists, playlists and videos from YouTube Music |
-| 🏠 **Home** | Recommendations and endless radio based on the song that is playing |
+| 🏠 **Home** | Big-cover shelves and endless radio. Music shows up on the home screen even if you are not signed in to YouTube Music |
+| 🤖 **AI assistant** | Ask in your own words ("something for a rainy day, sad but I want to dance"). It runs on the iPhone's built-in model (Apple Intelligence): no key, no download, and it only uses resources while it answers. It also controls playback ("skip", "pause", "I love this") |
+| 🗣️ **Siri** | "Hey Siri, play music with NMusic" opens the app and hands your request to the assistant |
+| 🌍 **10 languages** | English, Spanish, French, German, Portuguese, Italian, Japanese, Korean, Chinese and Russian. Follows the iPhone language and can be changed in Settings |
 | 🎙️ **Podcasts** | Dedicated tab and a "Continue watching" section |
 | ⬇️ **Offline** | Download songs to the phone and listen without data |
 | 📚 **Playlists** | Create, edit and sync playlists with your account: cover art, privacy and ordering |
 | 🎧 **Shazam** | Identify the song that is playing around you with one tap |
 | 🚗 **CarPlay** | Search, play, radio and queue from the car display |
 | 🔒 **Background audio** | Playback continues when the app is closed, with lock screen and Bluetooth controls |
+| 🎨 **Clean design** | Flat, dark surfaces, sharp high-resolution covers and a settings menu organised by topic |
 | 🚫 **Ad-free** | Built-in filter inside the catalog engine |
 
 ## 🧱 Tech stack
 
 | Layer | Tools |
 |---|---|
-| UI | [Astro](https://astro.build) · JavaScript · CSS (liquid glass, notch-safe layout) |
+| UI | [Astro](https://astro.build) · JavaScript · CSS (flat dark surfaces, notch-safe layout) |
 | Container | [Capacitor 7](https://capacitorjs.com) with native `CapacitorHttp` (no CORS) |
 | Native audio | Swift · `AVAudioEngine` · `AVPlayer` · `MPRemoteCommandCenter` |
 | Catalog | YouTube Music internal API (InnerTube) using the `VISIONOS` client |
+| On-device AI | Apple `FoundationModels` (iOS 26+), with a rule-based fallback on older devices |
+| Siri | `AppIntents` / App Shortcuts |
 | Recognition | [`shazamio-core`](https://www.npmjs.com/package/shazamio-core) (WebAssembly) |
 | Car | `CarPlaySceneDelegate` with native templates |
 | Tests | Node + jsdom: engine, playback, offline, UI, playlists, podcasts |
@@ -61,7 +68,7 @@ Catalog, streaming, downloads and ad blocking, all inside the app. No server.
 
 > [!NOTE]
 > With a free Apple ID the app **expires after 7 days** and has to be reinstalled.
-> Requires **iOS 17 or later**. The `.ipa` is unsigned: Sideloadly signs it with your account.
+> Requires **iOS 17 or later**. The AI assistant needs **iOS 26 and Apple Intelligence**; on other devices it falls back to a simpler engine. The `.ipa` is unsigned: Sideloadly signs it with your account.
 > A free account cannot sign the CarPlay entitlement, so CarPlay is unavailable in that case.
 
 ## 🗂️ How it is built
@@ -70,11 +77,20 @@ Catalog, streaming, downloads and ad blocking, all inside the app. No server.
 src/scripts/ytmusic.js   InnerTube engine + streaming
 src/scripts/adblock.js   ad blocker
 src/scripts/app.js       UI, queue and player
-src/styles/global.css    liquid glass design
-ios/App/App/             native project (Swift): PlayerCore, CarPlay, downloads, Shazam
+src/styles/global.css    visual design
+src/i18n/                translations (10 languages)
+ios/App/App/             native project (Swift): PlayerCore, CarPlay, downloads, Shazam, LocalAI, Siri
 scripts/                 .ipa build and test suite
 docs/                    technical notes (CarPlay)
 ```
+
+## 🆕 What's new in 1.1
+
+- Home shows music even when you are not signed in.
+- Much smarter AI assistant on the iPhone's own model, with playback commands.
+- Siri / Shortcuts support.
+- 10 languages and a reorganised Settings menu.
+- Cleaner design with larger, sharper covers and a full-screen Shazam listening view.
 
 ## ⚠️ Disclaimer
 
@@ -85,4 +101,3 @@ Personal project for educational purposes. Not affiliated with Google, YouTube o
 Made with 💜 by [NeoMODS](https://github.com/NeoMODS)
 
 </div>
-
