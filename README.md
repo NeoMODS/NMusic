@@ -5,7 +5,7 @@
 **A music player for iPhone that puts the artwork first.**
 Catalog, streaming, downloads, an on-device AI assistant and Siri, all inside the app. No server.
 
-![Version](https://img.shields.io/badge/version-1.2-7c3aed?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.3-7c3aed?style=for-the-badge)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-7c3aed?style=for-the-badge&logo=apple&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-7-4f46e5?style=for-the-badge&logo=capacitor&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-ff5d01?style=for-the-badge&logo=astro&logoColor=white)
@@ -32,6 +32,8 @@ Catalog, streaming, downloads, an on-device AI assistant and Siri, all inside th
 | | |
 |---|---|
 | 🔎 **Search** | Songs, albums, artists, playlists and videos from YouTube Music |
+| 💿 **Artists and albums** | Songs, albums, singles and EPs of each artist, and favorite albums saved with one tap |
+| 🧠 **Learns your taste** | Early skips, full listens and likes shape the recommendations; listening history by day |
 | 🏠 **Home** | Big-cover shelves and endless radio. Music shows up on the home screen even if you are not signed in to YouTube Music |
 | 🤖 **AI assistant** | Ask in your own words ("something for a rainy day, sad but I want to dance"). It runs on the iPhone's built-in model (Apple Intelligence): no key, no download, and it only uses resources while it answers. It also controls playback ("skip", "pause", "I love this") |
 | 🗣️ **Siri** | "Hey Siri, play music with NMusic" opens the app and hands your request to the assistant |
@@ -90,6 +92,16 @@ ios/App/App/             native project (Swift): PlayerCore, CarPlay, downloads,
 scripts/                 .ipa build and test suite
 docs/                    technical notes (CarPlay)
 ```
+
+## 🆕 What's new in 1.3
+
+- **Better search:** results are ordered by how closely they match what you typed and by views.
+- **Learns your taste:** skipping a song early, playing it to the end or liking it shapes your recommendations, and lists repeat themselves less.
+- **Listening history**, grouped by day (Playlists › History).
+- **Artist pages** show albums, singles and EPs next to the songs.
+- **Favorite albums:** save any album with the heart and find it in Playlists.
+- **Fix:** saving an album no longer adds its songs to your Likes.
+- **Fix:** one-song singles play straight away from Home instead of opening as an album.
 
 ## 🆕 What's new in 1.2
 
